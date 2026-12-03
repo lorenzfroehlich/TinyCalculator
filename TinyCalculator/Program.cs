@@ -5,12 +5,16 @@ string input;
 
 // Operanden einlesen
 Console.Write("Operand 1: ");
+Console.ForegroundColor = ConsoleColor.Green;
 input = Console.ReadLine()!;
+Console.ResetColor();
 // auf Fehler prüfen
 if (!int.TryParse(input, out int a)) { WriteError(input); return; }
 
 Console.Write("Operand 2: ");
+Console.ForegroundColor = ConsoleColor.Green;
 input = Console.ReadLine()!;
+Console.ResetColor();
 // auf Fehler prüfen
 if (!int.TryParse(input, out int b)) { WriteError(input); return; }
 
