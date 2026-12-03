@@ -4,17 +4,14 @@ Console.WriteLine("== Tiny Calculator ==");
 string input;
 
 // Operanden einlesen
-Console.Write("Operand 1: ");
-Console.ForegroundColor = ConsoleColor.Green;
-input = Console.ReadLine()!;
-Console.ResetColor();
+input = ReadWithColor("Operand 1: ");
+
 // auf Fehler prüfen
 if (!int.TryParse(input, out int a)) { WriteError(input); return; }
 
-Console.Write("Operand 2: ");
-Console.ForegroundColor = ConsoleColor.Green;
-input = Console.ReadLine()!;
-Console.ResetColor();
+// Operanden einlesen
+input = ReadWithColor("Operand 2: ");
+
 // auf Fehler prüfen
 if (!int.TryParse(input, out int b)) { WriteError(input); return; }
 
@@ -28,4 +25,12 @@ void WriteError(object text)
     Console.ForegroundColor = ConsoleColor.Red;
     Console.WriteLine($"\"{text}\"");
     Console.ResetColor();
+}
+string ReadWithColor(string text)
+{
+    Console.Write(text);
+    Console.ForegroundColor = ConsoleColor.Green;
+    string output = Console.ReadLine()!;
+    Console.ResetColor();
+    return output;
 }
