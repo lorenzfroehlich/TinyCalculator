@@ -1,19 +1,28 @@
-﻿using System.Transactions;
-
-Console.WriteLine("== Tiny Calculator ==");
+﻿Console.WriteLine("== Tiny Calculator ==");
+int a = 0, b = 0;
 string input;
+bool errorBool = true;
 
-// Operanden einlesen
-input = ReadWithColor("Operand 1: ");
+// Operand 1 einlesen
+while (errorBool)
+{
+    // Eingabe
+    input = ReadWithColor("Operand 1: ");
 
-// auf Fehler prüfen
-if (!int.TryParse(input, out int a)) { WriteError(input); return; }
+    // auf Fehler prüfen
+    errorBool = false;
+    if (!int.TryParse(input, out a)) { WriteError(input); errorBool = true; }
+}
+// Operand 2 einlesen
+errorBool = true;
+while (errorBool)
+{
+    input = ReadWithColor("Operand 2: ");
 
-// Operanden einlesen
-input = ReadWithColor("Operand 2: ");
-
-// auf Fehler prüfen
-if (!int.TryParse(input, out int b)) { WriteError(input); return; }
+    // auf Fehler prüfen
+    errorBool = false;
+    if (!int.TryParse(input, out b)) { WriteError(input); errorBool = true; }
+}
 
 
 Console.WriteLine($"{a} + {b} = {a + b}");
