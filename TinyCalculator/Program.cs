@@ -35,6 +35,12 @@ Console.WriteLine($"{a} / {b} = {a / b}");
 
 // multiply
 Console.WriteLine($"{a} * {b} = {a * b}");
+
+// power
+Console.WriteLine($"{a} ^ {b} = {Math.Pow(a,b)}");
+
+// modulo
+Console.WriteLine($"{a} % {b} = {a % b}");
 void WriteError(object text)
 {
     Console.ForegroundColor = ConsoleColor.Yellow;
