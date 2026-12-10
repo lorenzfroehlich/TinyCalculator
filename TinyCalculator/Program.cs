@@ -1,7 +1,18 @@
 ﻿Console.WriteLine("== Tiny Calculator ==");
 int a = 0, b = 0;
-string input;
-bool errorBool = true;
+string input, oppInput = "";
+bool errorBool = true, oppBool = true;
+
+// Operator einlesen
+
+while (oppBool)
+{
+    oppInput = ReadWithColor("Operator [+, -, *, /, %, ^]: ");
+    if (oppInput == "+" || oppInput == "-" ||
+        oppInput == "*" || oppInput == "/" ||
+        oppInput == "%" || oppInput == "^") break;
+    WriteError(oppInput);
+}
 
 // Operand 1 einlesen
 while (errorBool)
@@ -23,24 +34,27 @@ while (errorBool)
     errorBool = false;
     if (!int.TryParse(input, out b)) { WriteError(input); errorBool = true; }
 }
-
-// add
-Console.WriteLine($"{a} + {b} = {a + b}");
-
-// subtract
-Console.WriteLine($"{a} - {b} = {a - b}");
-
-// divide
-Console.WriteLine($"{a} / {b} = {a / b}");
-
-// multiply
-Console.WriteLine($"{a} * {b} = {a * b}");
-
-// power
-Console.WriteLine($"{a} ^ {b} = {Math.Pow(a,b)}");
-
-// modulo
-Console.WriteLine($"{a} % {b} = {a % b}");
+switch (oppInput)
+{
+    case "+":
+        Console.WriteLine($"{a} + {b} = {a + b}");
+        break;
+    case "-":
+        Console.WriteLine($"{a} - {b} = {a - b}");
+        break;
+    case "*":
+        Console.WriteLine($"{a} * {b} = {a * b}");
+        break;
+    case "/":
+        Console.WriteLine($"{a} / {b} = {a / b}");
+        break;
+    case "%":
+        Console.WriteLine($"{a} % {b} = {a % b}");
+        break;
+    case "^":
+        Console.WriteLine($"{a} ^ {b} = {Math.Pow(a, b)}");
+        break;
+}
 void WriteError(object text)
 {
     Console.ForegroundColor = ConsoleColor.Yellow;
