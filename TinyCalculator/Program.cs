@@ -32,7 +32,7 @@ while (errorBool)
 
     // auf Fehler prüfen
     errorBool = false;
-    if (!int.TryParse(input, out b)) { WriteError(input); errorBool = true; }
+    if (!int.TryParse(input, out b) || (oppInput == "/" && b == 0)) { WriteError(input); errorBool = true; }
 }
 switch (oppInput)
 {
