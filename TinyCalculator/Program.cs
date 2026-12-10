@@ -28,13 +28,13 @@ while (errorBool)
 Console.WriteLine($"{a} + {b} = {a + b}");
 
 // Opperand -
-Console.WriteLine($"{a} - {b} = {a - b}");
-
-// Opperand *
-Console.WriteLine($"{a} * {b} = {a * b}");
+Console.Write($"{a} - {b} = {a - b}\n");
 
 // Opperand /
 Console.WriteLine($"{a} / {b} = {a / b}");
+
+// Opperand *
+Console.WriteLine($"{a} * {b} = {a * b}");
 void WriteError(object text)
 {
     Console.ForegroundColor = ConsoleColor.Yellow;
