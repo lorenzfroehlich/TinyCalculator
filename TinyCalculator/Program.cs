@@ -22,11 +22,6 @@ while (errorBool)
     // auf Fehler prüfen
     errorBool = false;
     if (!int.TryParse(input, out b)) { WriteError(input); errorBool = true; }
-    if (b == 0)
-    {
-        Console.WriteLine("Bitte keine 0 eingeben!");
-        errorBool = true;
-    }
 }
 
 // add
@@ -35,8 +30,8 @@ Console.WriteLine($"{a} + {b} = {a + b}");
 // subtract
 Console.WriteLine($"{a} - {b} = {a - b}");
 
-// divide
-Console.WriteLine($"{a} / {b} = {a / b}");
+// divide if not zero
+if (b != 0) Console.WriteLine($"{a} / {b} = {a / b}");
 
 // multiply
 Console.WriteLine($"{a} * {b} = {a * b}");
