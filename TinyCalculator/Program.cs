@@ -22,6 +22,11 @@ while (errorBool)
     // auf Fehler prüfen
     errorBool = false;
     if (!int.TryParse(input, out b)) { WriteError(input); errorBool = true; }
+    if (b == 0)
+    {
+        Console.WriteLine("Bitte keine 0 eingeben!");
+        errorBool = true;
+    }
 }
 
 // add
