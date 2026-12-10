@@ -15,9 +15,17 @@ input = ReadWithColor("Operand 2: ");
 // auf Fehler prüfen
 if (!int.TryParse(input, out int b)) { WriteError(input); return; }
 
-
+// Opperand +
 Console.WriteLine($"{a} + {b} = {a + b}");
 
+// Opperand -
+Console.WriteLine($"{a} - {b} = {a - b}");
+
+// Opperand *
+Console.WriteLine($"{a} * {b} = {a * b}");
+
+// Opperand /
+Console.WriteLine($"{a} / {b} = {a / b}");
 void WriteError(object text)
 {
     Console.ForegroundColor = ConsoleColor.Yellow;
