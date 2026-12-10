@@ -24,17 +24,17 @@ while (errorBool)
     if (!int.TryParse(input, out b)) { WriteError(input); errorBool = true; }
 }
 
-// Opperand +
+// add
 Console.WriteLine($"{a} + {b} = {a + b}");
 
-// Opperand -
+// subtract
 Console.WriteLine($"{a} - {b} = {a - b}");
 
-// Opperand *
-Console.WriteLine($"{a} * {b} = {a * b}");
-
-// Opperand /
+// divide
 Console.WriteLine($"{a} / {b} = {a / b}");
+
+// multiply
+Console.WriteLine($"{a} * {b} = {a * b}");
 void WriteError(object text)
 {
     Console.ForegroundColor = ConsoleColor.Yellow;
